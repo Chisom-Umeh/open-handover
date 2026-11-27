@@ -1,0 +1,84 @@
+{
+  "brand": "Open Handover",
+  "networks": [
+    {
+      "name": "open_handover",
+      "front_man": "duty_brief",
+      "hocon": "./open_handover.network.json",
+      "description": "A browser-based agent network that turns a fictional hospital shift handover into something a person or another agent can query, on the ordinary web.",
+      "tags": [
+        "open-handover",
+        "operations"
+      ],
+      "sample_queries": [
+        "What must the incoming team check first?",
+        "What tasks are still open?",
+        "Which recorded flags should the incoming team see?",
+        "Where is this board, and what is the published network?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "default_mode": "grounded-record",
+    "base_url": null,
+    "mock": false,
+    "byok_router": "",
+    "note": "The site default answers only from the published handover record and does not call a hosted model. A visitor may optionally supply an OpenAI-compatible router, model and key in the browser. That key is sent only to the router the visitor names, never to this site."
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8787",
+    "http://localhost:8787",
+    "https://open-handover.pulcher.workers.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Same-origin artefacts may be fetched without extra consent. Any other origin is contacted only after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "open_handover",
+    "front_man": "duty_brief",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e4d45"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "open_handover",
+        "front_man": "duty_brief",
+        "aliases": [
+          "open_handover",
+          "duty_brief"
+        ],
+        "url": "open_handover"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_handover",
+      "list_outstanding_tasks",
+      "list_recorded_flags",
+      "get_directory"
+    ]
+  }
+}

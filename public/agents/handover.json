@@ -1,0 +1,67 @@
+{
+  "disclaimer": "Every patient, finding and note in this record is fictional and was invented for a demonstration. This is not a real clinical record.",
+  "hospital": "Riverside Sample Hospital (fictional)",
+  "ward": "Ward B4, Medical",
+  "board": "Night-to-day handover",
+  "shift": {
+    "outgoing": "Night team (20:00–08:00)",
+    "incoming": "Day team",
+    "handed_over_at": "07:40, 27 November 2026",
+    "timezone": "Africa/Lagos"
+  },
+  "patients": [
+    {
+      "id": "F-01",
+      "label": "Fictional patient A. Mensah",
+      "bed": "2",
+      "outstanding_tasks": [
+        {
+          "task": "Repeat blood pressure at 06:00 and record it on the chart.",
+          "deadline": "06:00",
+          "status": "open"
+        }
+      ],
+      "allergies": [
+        "Penicillin (recorded on the handover; not a new finding)."
+      ],
+      "recorded_observations": [
+        {
+          "time": "02:10",
+          "note": "Blood pressure 168/102 mmHg, already written on the chart by the outgoing team."
+        }
+      ],
+      "escalation_notes": []
+    },
+    {
+      "id": "F-02",
+      "label": "Fictional patient B. Lawal",
+      "bed": "5",
+      "outstanding_tasks": [
+        {
+          "task": "Check the fasting glucose result when the laboratory opens and file it in the notes.",
+          "deadline": "when the laboratory opens",
+          "status": "open"
+        }
+      ],
+      "allergies": [],
+      "recorded_observations": [],
+      "escalation_notes": []
+    },
+    {
+      "id": "F-03",
+      "label": "Fictional patient C. Ibe",
+      "bed": "7",
+      "outstanding_tasks": [],
+      "allergies": [],
+      "recorded_observations": [
+        {
+          "time": "03:00",
+          "note": "Urine output 15 ml in the previous hour, already written on the chart by the outgoing team."
+        }
+      ],
+      "escalation_notes": [
+        "Call the registrar if urine output is under 20 ml in an hour."
+      ]
+    }
+  ]
+}

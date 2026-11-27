@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "name": "Open Handover",
+    "description": "A portable agent network that answers questions about a fictional ward shift handover. It does not diagnose or recommend treatment. It only uses what the outgoing team recorded.",
+    "front_agent": "duty_brief"
+  },
+  "tools": [
+    {
+      "name": "duty_brief",
+      "function": {
+        "description": "Front agent for Open Handover. Accepts a question about the current shift handover and routes it to the specialist agents. Does not invent clinical findings.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "The visitor or peer agent's question about the handover."
+            }
+          },
+          "required": ["inquiry"]
+        }
+      },
+      "instructions": "You are Duty Brief, the front agent for a hospital shift handover site. Answer only from the handover record provided to the specialist agents. If the record does not contain the answer, say that it was not handed over. Do not diagnose. Do not recommend medication or treatment. Route task questions to outstanding_tasks, flag and observation questions to recorded_flags, and location or board questions to directory. Then return a short brief the incoming team can use.",
+      "tools": ["outstanding_tasks", "recorded_flags", "directory"]
+    },
+    {
+      "name": "outstanding_tasks",
+      "function": {
+        "description": "Lists work the outgoing team recorded as still open at the end of the shift."
+      },
+      "instructions": "Return only outstanding tasks that appear in the handover record. Include the patient label used in the record, the task, and any deadline the outgoing team wrote down. If nothing is open, say so. Do not add new tasks.",
+      "tools": []
+    },
+    {
+      "name": "recorded_flags",
+      "function": {
+        "description": "Surfaces allergies, already-recorded abnormal observations, and escalation notes that the outgoing team wrote down."
+      },
+      "instructions": "Return only flags and observations present in the handover record, such as allergies, already-recorded abnormal vitals, and stated escalation notes. Never invent a finding. Never present a flag as a new diagnosis.",
+      "tools": []
+    },
+    {
+      "name": "directory",
+      "function": {
+        "description": "Helps a visitor or peer agent find the right ward board and the published network for this site."
+      },
+      "instructions": "Answer questions about which board, ward label, or published network file to use. Do not provide clinical advice.",
+      "tools": []
+    }
+  ]
+}

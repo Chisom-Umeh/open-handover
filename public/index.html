@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Handover</title>
+  <meta name="description" content="A public agentic website for a fictional hospital shift handover. Operations tool only. It does not diagnose.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <p class="banner">All patients, findings and notes on this page are fictional and were invented for a demonstration. This is an operations tool, not a clinical-decision product. It does not diagnose or recommend treatment.</p>
+    <header>
+      <h1>Open Handover</h1>
+      <p class="lede">A published agent network for the end of a hospital shift. Duty Brief answers from the handover record in this browser, on the ordinary web. If a fact was not handed over, the brief says so.</p>
+    </header>
+    <dl class="meta">
+      <div><dt>Hospital</dt><dd id="meta-hospital">Loading…</dd></div>
+      <div><dt>Ward</dt><dd id="meta-ward">—</dd></div>
+      <div><dt>Board</dt><dd id="meta-board">—</dd></div>
+      <div><dt>Shift</dt><dd id="meta-shift">—</dd></div>
+    </dl>
+    <p id="sample-note" class="hint"></p>
+
+    <div class="board">
+      <section class="card">
+        <h2>Ask Duty Brief</h2>
+        <label class="ask" for="inquiry">Question</label>
+        <textarea id="inquiry" placeholder="What must the incoming team check first?"></textarea>
+        <div class="prompts">
+          <button type="button" data-query="What must the incoming team check first?">Check first</button>
+          <button type="button" data-query="What tasks are still open?">Open tasks</button>
+          <button type="button" data-query="Which recorded flags should the incoming team see?">Recorded flags</button>
+          <button type="button" data-query="Where is this board, and what is the published network?">Directory</button>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="ask-btn">Ask</button>
+          <span id="network-status" class="hint"></span>
+        </div>
+        <div id="answer" class="answer empty">Ask a question, or use one of the prompts above.</div>
+        <div id="trace" class="trace" hidden>
+          <div>What ran</div>
+          <ol id="trace-list"></ol>
+        </div>
+      </section>
+
+      <aside class="panels">
+        <section class="card">
+          <h2>Recorded flags</h2>
+          <ul id="flags-list" class="panel-list"><li>Ask a question to fill this panel.</li></ul>
+        </section>
+        <section class="card">
+          <h2>Outstanding tasks</h2>
+          <ul id="tasks-list" class="panel-list"><li>Ask a question to fill this panel.</li></ul>
+        </section>
+        <section class="card">
+          <h2>Directory</h2>
+          <pre id="directory-view" class="answer empty" style="min-height:0; font: inherit; white-space: pre-wrap;"></pre>
+        </section>
+      </aside>
+    </div>
+
+    <details class="settings">
+      <summary>Optional model settings</summary>
+      <fieldset>
+        <p class="hint">The site default does not call a hosted model. It answers from the handover record only. If you want to point the runtime at your own OpenAI-compatible router, enter it here. A key stays in this browser and is sent only to the router you name, never to this site. The demonstration does not need a key.</p>
+        <label for="router-url">Router base URL</label>
+        <input id="router-url" type="url" autocomplete="off" placeholder="https://">
+        <label for="router-model">Model</label>
+        <input id="router-model" type="text" autocomplete="off" placeholder="Leave blank to keep the site default">
+        <label for="router-key">Key</label>
+        <input id="router-key" type="password" autocomplete="off">
+        <p class="hint">These fields are stored only in this page for the session. They are not used by the default Duty Brief path that runs the prompts above.</p>
+      </fieldset>
+    </details>
+
+    <details class="peer">
+      <summary>Discover or load a published network</summary>
+      <p class="hint">A peer network is identified by a URL whose last path segment is the network name, for example <span id="artifact-peer">./agents/open_handover</span>. This runtime fetches that site’s agent-manifest.json, selects the exact name, and validates the network in this browser. Another origin is contacted only after you agree.</p>
+      <label class="ask" for="peer-url">Peer network URL</label>
+      <input id="peer-url" type="url" style="width:100%;padding:7px 8px;border:1px solid #cfc7ba;font:inherit;margin:6px 0 10px;">
+      <button type="button" class="primary" id="peer-load">Load and validate</button>
+      <p id="peer-status" class="hint"></p>
+    </details>
+
+    <details class="artifacts" open>
+      <summary>Public agent artefacts</summary>
+      <ul>
+        <li><a id="artifact-manifest" href="./agents/agent-manifest.json">agent-manifest.json</a></li>
+        <li><a id="artifact-network" href="./agents/open_handover.network.json">open_handover.network.json</a></li>
+        <li><a id="artifact-links" href="./agents/links.json">links.json</a></li>
+      </ul>
+    </details>
+
+    <footer>
+      <p>Open Handover is a project by Chisom Umeh. Portfolio: <a href="https://chisomumeh.pulcher.workers.dev">chisomumeh.pulcher.workers.dev</a>. Contact: <a href="mailto:umehchisom4@gmail.com">umehchisom4@gmail.com</a>.</p>
+      <p>The published network follows the Open Agentic Web MVP specification. This site is an operations brief for a fictional handover, not a clinical-decision product.</p>
+    </footer>
+  </div>
+
+  <dialog id="consent">
+    <p>This will contact another origin to load a published agent network. The request will not include a model key or other private credentials.</p>
+    <p>Origin: <strong id="consent-origin"></strong></p>
+    <p>URL: <span id="consent-url"></span></p>
+    <menu>
+      <button type="button" id="consent-no">Do not contact</button>
+      <button type="button" class="primary" id="consent-ok">Agree and continue</button>
+    </menu>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
