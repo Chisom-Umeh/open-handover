@@ -38,4 +38,4 @@ The project is original work built for this challenge and is published as open s
 
 [One or two sentences on a problem faced and how Otari could improve. Leave blank if Otari is not used.]
 
-Do not mention AI assistance with this application. Do not claim the site is live until it is. Do not add a phone number.
+Do not mention AI assistance with this application. Do not add a phone number. Do not submit until he has approved the finished video.
