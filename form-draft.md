@@ -10,10 +10,10 @@ Do not register or submit until the public site, the open-source repo, the scree
 | Tagline | A browser-based agent network that turns a hospital shift handover into something a person or another agent can query, on the ordinary web. |
 | Built by | Chisom Umeh (solo) |
 | Email | umehchisom4@gmail.com |
-| Website / project URL | [public URL once deployed; do not invent a live link] |
+| Website / project URL | https://open-handover.pulcher.workers.dev |
 | Video | [public YouTube URL, once his narration is recorded and uploaded] |
 | Screenshots | [add after the interface is built] |
-| Repo | [public open-source repo URL, once he authorises publishing it] |
+| Repo | https://github.com/Chisom-Umeh/open-handover |
 | Built with (tags) | HTML, JavaScript, JSON, open agentic web specification, [runtime actually used] |
 | Otari account email | Leave blank unless Otari is actually used on the free tier |
 | Submitter email | umehchisom4@gmail.com |
@@ -32,7 +32,7 @@ A visitor can run the network in the browser, read the same brief on a simple in
 
 This is an operations tool, not a clinical-decision product. It does not recommend treatment. It keeps the handover that already exists in one place, in a format people and agents can both use, on the web infrastructure that already exists.
 
-The project is original work built for this challenge and will be published as open source. It builds on the same handover problem I have been working on in other public projects, including a Jira-based duty brief and a low-bandwidth public-health bulletin, and recasts that problem as a conforming open agentic site.
+The project is original work built for this challenge and is published as open source at https://github.com/Chisom-Umeh/open-handover. It builds on the same handover problem I have been working on in other public projects, including a Jira-based duty brief and a low-bandwidth public-health bulletin, and recasts that problem as a conforming open agentic site.
 
 ## Otari note (only if Otari is actually used)
 
