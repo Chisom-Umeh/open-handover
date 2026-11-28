@@ -35,4 +35,10 @@ npx wrangler deploy
 
 The expected URL is https://open-handover.pulcher.workers.dev on the existing `pulcher` workers.dev subdomain.
 
-Do not create a public GitHub repository or a Devpost submission until Chisom says so.
+Source: https://github.com/Chisom-Umeh/open-handover
+
+## License
+
+MIT. See `LICENSE`.
+
+Do not submit the Devpost entry until Chisom has approved the finished video and form.

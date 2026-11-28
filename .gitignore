@@ -3,3 +3,8 @@ node_modules/
 .dev.vars
 dist/
 .DS_Store
+
+# Local recordings and demo work, not part of the source release
+video/
+*.m4a
+open-handover-voice-lines-transcript.md
